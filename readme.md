@@ -8,32 +8,15 @@
 The Framegrabber is based on the FX3 Superspeed Explorer Kit from Cypress.
 A Spartan6 FPGA receives a CameraLink Base stream and forwards it to the FX3 which presents as a UVC device to the PC.
 
-The FPGA also includes an image generator for testing without a CameraLink sensor.
+The FX contains a composite device comprised of the UVC device and a serial interface to control the FPGA.
 
-Some basic processing is implemented in the FPGA:
-  - ROI : Transmit a region of the CameraLink image
-  - Framerate Limit: Transmit each n-th frame to limit the framerate
-  - Color Mapping: Map raw values to RGB565 or YUV422 for easy display with e.g. VLC
+At the moment only two fixed frame formats are hardcoded in the firmware (774px x 774px and 1548px x 1548px).
+The ROI feature of the FPGA can be used to transmit images even if the frames received via CameraLink are bigger.
 
+A dynamic reconfiguration of the frame formats offered by UVC is planned but not yet implemented.
+Due to restrictions of the UVC protocol the each change will result in a reenumeration of the device.
 
-## Commands
-
-The FPGA is controlled with a 921600bps 8N1 serial connection with hardware flow control
-via the USB-Serial Converter in the composite device configuration of the FX3.
-
-All commands and replies are encapsulated in { }.
-
-If a command does not return data, the reply is just an ACK which is represented by an ! .
-
-If a command is not recognized, a ? will be sent, which represents a NACK.
-
-The following commands are available:
-
-  - {Rhh}: Read register 0xhh. Reply contains contents of register {Rhhhh}.
-  - {Whhdddd}: Write register 0xhh with 0xdddd.
-  - TBD
-
-TODO: UART communication over CameraLink.
+The whole project is a work in progress!
 
 ## Dependencies
 
@@ -45,3 +28,4 @@ This repo contains the VHDL code for the FPGA. Hardware and Firmware can be foun
 ## Credits
 
 The project is inspired by the ![16bit-lvds-fx3-framegrabber](https://github.com/Manawyrm/16bit-lvds-fx3-framegrabber-fw) by Manawyrm.
+The firmware is based on the ![PE1005_USB3_camera](https://www.circuitvalley.com/2020/02/diy-usb-3-1080-full-hd-camera-PE1005-auto-focus-optical-zoom-cypress-fx3-usb.html) by  Gaurav Singh.
