@@ -20,12 +20,12 @@ The whole project is a work in progress!
 
 ## Dependencies
 
-This repo contains the VHDL code for the FPGA. Hardware and Firmware can be found in the following repos:
+This repo contains the C code for the FX3. Hardware and Gateware can be found in the following repos:
 
 - PCB: https://github.com/stdlogicvector/cameralink-usb3-framegrabber_hw
-- FX3: https://github.com/stdlogicvector/cameralink-usb3-framegrabber_fw
+- VHDL: https://github.com/stdlogicvector/cameralink-usb3-framegrabber_gw
 
 ## Credits
 
 The project is inspired by the ![16bit-lvds-fx3-framegrabber](https://github.com/Manawyrm/16bit-lvds-fx3-framegrabber-fw) by Manawyrm.
-The firmware is based on the ![PE1005_USB3_camera](https://www.circuitvalley.com/2020/02/diy-usb-3-1080-full-hd-camera-PE1005-auto-focus-optical-zoom-cypress-fx3-usb.html) by  Gaurav Singh.
+The firmware is based on the ![PE1005_USB3_camera](https://www.circuitvalley.com/2020/02/diy-usb-3-1080-full-hd-camera-PE1005-auto-focus-optical-zoom-cypress-fx3-usb.html) by Gaurav Singh.
